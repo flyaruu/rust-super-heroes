@@ -42,10 +42,12 @@ pub async fn initialize() -> FightsState {
         .unwrap()
         .create_if_missing(true);
 
-    let pool = SqlitePoolOptions::new()
-        .connect_with(options)
-        .await
-        .unwrap();
+    let pool_options = if database_url == "sqlite::memory:" {
+        SqlitePoolOptions::new().max_connections(1)
+    } else {
+        SqlitePoolOptions::new()
+    };
+    let pool = pool_options.connect_with(options).await.unwrap();
     initialize_fights(&pool).await;
     info!("SQLite fights database initialized");
 

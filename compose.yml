@@ -12,9 +12,7 @@ services:
       dockerfile: Dockerfile
       target: rest-heroes
     environment:
-      HEROES_DATABASE_URL: sqlite:///data/heroes/heroes.db
-    tmpfs:
-      - /data/heroes
+      HEROES_DATABASE_URL: sqlite:///tmp/heroes.db
     ports:
       - "8080:8000"
   rest-villains:
@@ -23,9 +21,7 @@ services:
       dockerfile: Dockerfile
       target: rest-villains
     environment:
-      VILLAINS_DATABASE_URL: sqlite:///data/villains/villains.db
-    tmpfs:
-      - /data/villains
+      VILLAINS_DATABASE_URL: sqlite:///tmp/villains.db
     ports:
       - "8081:8000"
   grpc-locations:
@@ -34,9 +30,7 @@ services:
       dockerfile: Dockerfile
       target: grpc-locations
     environment:
-      LOCATIONS_DATABASE_URL: sqlite:///data/locations/locations.db
-    tmpfs:
-      - /data/locations
+      LOCATIONS_DATABASE_URL: sqlite:///tmp/locations.db
     ports:
       - "50051:50051"
   rest-fights:
@@ -48,9 +42,7 @@ services:
       HEROES_BASE_URL: http://rest-heroes:8000
       VILLAINS_BASE_URL: http://rest-villains:8000
       LOCATIONS_BASE_URL: http://grpc-locations:50051
-      FIGHTS_DATABASE_URL: sqlite:///data/fights/fights.db
-    tmpfs:
-      - /data/fights
+      FIGHTS_DATABASE_URL: sqlite:///tmp/fights.db
     ports:
       - "8082:8082"
 

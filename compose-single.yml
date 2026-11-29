@@ -12,15 +12,10 @@ services:
       dockerfile: Dockerfile
       target: rest-fights-complete
     environment:
-      FIGHTS_COMPLETE_DATABASE_URL: sqlite:///data/fights-complete/fights-complete.db
-      HEROES_DATABASE_URL: sqlite:///data/heroes/heroes.db
-      VILLAINS_DATABASE_URL: sqlite:///data/villains/villains.db
-      LOCATIONS_DATABASE_URL: sqlite:///data/locations/locations.db
-    tmpfs:
-      - /data/fights-complete
-      - /data/heroes
-      - /data/villains
-      - /data/locations
+      FIGHTS_COMPLETE_DATABASE_URL: "sqlite::memory:"
+      HEROES_DATABASE_URL: "sqlite::memory:"
+      VILLAINS_DATABASE_URL: "sqlite::memory:"
+      LOCATIONS_DATABASE_URL: "sqlite::memory:"
+
     ports:
       - "8082:8082"
-

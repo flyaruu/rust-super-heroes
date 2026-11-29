@@ -17,16 +17,18 @@ pub struct HeroesState {
 const DEFAULT_DATABASE_URL: &str = "sqlite:///tmp/db/heroes.db";
 
 pub async fn initialize() -> HeroesState {
-    let database_url = env::var("HEROES_DATABASE_URL")
-        .unwrap_or_else(|_| DEFAULT_DATABASE_URL.to_owned());
+    let database_url =
+        env::var("HEROES_DATABASE_URL").unwrap_or_else(|_| DEFAULT_DATABASE_URL.to_owned());
     let options = SqliteConnectOptions::from_str(&database_url)
         .unwrap()
         .create_if_missing(true);
 
-    let pool = SqlitePoolOptions::new()
-        .connect_with(options)
-        .await
-        .unwrap();
+    let pool_options = if database_url == "sqlite::memory:" {
+        SqlitePoolOptions::new().max_connections(1)
+    } else {
+        SqlitePoolOptions::new()
+    };
+    let pool = pool_options.connect_with(options).await.unwrap();
     initialize_heroes(&pool).await;
     info!("SQLite heroes database initialized");
 
@@ -34,7 +36,6 @@ pub async fn initialize() -> HeroesState {
         pool: Arc::new(pool),
     }
 }
-
 
 async fn initialize_heroes(pool: &Pool<Sqlite>) {
     sqlx::raw_sql(
@@ -83,4 +84,3 @@ pub async fn query_random_hero(heroes_state: &HeroesState) -> Option<SqlHero> {
         .await
         .unwrap()
 }
-
